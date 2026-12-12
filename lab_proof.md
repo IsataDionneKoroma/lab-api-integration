@@ -1,5 +1,12 @@
 # Lab Proof – Multi-Provider News Summarizer
 
+## Evidence Checklist
+
+- [x] Workflow/configuration: included
+- [x] Execution trace: included
+- [x] Input payload: included
+- [x] Output record: included
+
 ## 1. Code and Workflow
 
 The application integrates NewsAPI, OpenAI and Cohere using Python. NewsAPI retrieves articles, OpenAI generates summaries, and Cohere performs sentiment analysis and provides fallback support.
@@ -36,6 +43,7 @@ Command: `python main.py`
 - [Cost summary](evidence/main_app_cost_summary.png)
 - [Unit test results](evidence/pytest_results.png)
 - [Fallback mechanism test](evidence/fallback_test.png)
+- [Unit tests without API credentials](evidence/pytest_no_credentials.png)
 
 ## 4. Final Output
 
@@ -46,8 +54,8 @@ Command: `python main.py`
 - Total tokens: 1,070.
 - Total estimated cost: $0.0002.
 - Average estimated cost per request: $0.000025.
-- Unit testing: 8 passed in 2.95s.
-- Automatic fallback to Cohere successfully verified through a simulated OpenAI failure.
+- All nine unit tests passed in 3.25 seconds without API credentials.
+- Automatic fallback to Cohere verified through a dedicated unit test simulating an OpenAI failure.
 
 ## 5. Failure and Limitations
 

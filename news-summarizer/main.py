@@ -1,9 +1,11 @@
 """Main application entry point."""
 import sys
 from summarizer import NewsSummarizer
+from config import Config
 
 def main():
     """Run the news summarizer."""
+    Config.validate()
     print("="*80)
     print("NEWS SUMMARIZER - Multi-Provider Edition")
     print("="*80)

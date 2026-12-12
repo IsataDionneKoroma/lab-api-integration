@@ -49,5 +49,5 @@ class Config:
 
         print(f"✓ Configuration validated for {cls.ENVIRONMENT} environment")
 
-# Validate on import
-Config.validate()
+if __name__ == "__main__":
+    Config.validate()

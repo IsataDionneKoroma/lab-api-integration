@@ -43,7 +43,7 @@ The application implements fallback logic to improve reliability when the primar
 
 ## Implementation Adaptations
 
-- Cohere replaces Anthropic as the secondary LLM provider.
+- Cohere is used instead of Anthropic as the secondary LLM provider, following the alternative provider option provided in the Ironhack lab instructions.
 - The application uses synchronous processing.
 - Optional asynchronous processing was not implemented.
 
@@ -142,6 +142,7 @@ pytest test_summarizer.py -v
 | test_budget_check        | PASSED |
 | test_count_tokens        | PASSED |
 | test_fetch_top_headlines | PASSED |
+| test_fallback            | PASSED |
 | test_ask_openai          | PASSED |
 | test_initialization      | PASSED |
 | test_summarize_article   | PASSED |
@@ -149,10 +150,10 @@ pytest test_summarizer.py -v
 Actual terminal result:
 
 ```text
-8 passed in 2.95s
+9 passed in 3.25s
 ```
 
-All eight unit tests passed successfully using local calculations and mocked API responses.
+All nine unit tests passed successfully without API credentials, using local calculations and mocked API responses.
 
 Both summarizer.py and main.py also passed Python syntax verification.
 
@@ -197,6 +198,7 @@ The sentiment confidence percentages are model-generated estimates and have not 
 - [Cost summary](evidence/main_app_cost_summary.png)
 - [Unit test results](evidence/pytest_results.png)
 - [Successful fallback test](evidence/fallback_test.png)
+- [Unit tests without API credentials](evidence/pytest_no_credentials.png)
 
 ## Cost Tracking and Budget Management
 

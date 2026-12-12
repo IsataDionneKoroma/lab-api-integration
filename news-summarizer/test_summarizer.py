@@ -88,8 +88,9 @@ class TestNewsAPI:
 class TestLLMProviders:
     """Test LLM provider integration."""
 
+    @patch('llm_providers.cohere.ClientV2')
     @patch('llm_providers.OpenAI')
-    def test_ask_openai(self, mock_openai_class):
+    def test_ask_openai(self, mock_openai_class, mock_cohere_class):
         """Test OpenAI integration."""
         # Mock OpenAI client
         mock_client = Mock()
@@ -97,7 +98,6 @@ class TestLLMProviders:
         mock_response.choices = [Mock(message=Mock(content="Test response"))]
         mock_client.chat.completions.create.return_value = mock_response
         mock_openai_class.return_value = mock_client
-
         providers = LLMProviders()
         providers.openai_client = mock_client
 
@@ -105,20 +105,40 @@ class TestLLMProviders:
 
         assert response == "Test response"
         assert mock_client.chat.completions.create.called
+
+    @patch('llm_providers.cohere.ClientV2')
+    @patch('llm_providers.OpenAI')
+    def test_fallback(self, mock_openai_class, mock_cohere_class):
+        """Test fallback when OpenAI fails."""
+        providers = LLMProviders()
+
+        providers.ask_openai = Mock(side_effect=Exception("Simulated failure"))
+        providers.ask_cohere = Mock(return_value="Fallback response")
+
+        result = providers.ask_with_fallback("Test prompt")
+
+        assert result["provider"] == "cohere"
+        assert result["response"] == "Fallback response"
+        providers.ask_cohere.assert_called_once_with("Test prompt")
+        
 class TestNewsSummarizer:
     """Test news summarizer."""
 
-    def test_initialization(self):
+    @patch('summarizer.NewsAPI')
+    @patch('summarizer.LLMProviders')
+    def test_initialization(self, mock_providers, mock_news_api):
         """Test summarizer initialization."""
         summarizer = NewsSummarizer()
 
-        assert summarizer.news_api is not None
-        assert summarizer.llm_providers is not None
+        assert summarizer.news_api is mock_news_api.return_value
+        assert summarizer.llm_providers is mock_providers.return_value
 
-    @patch.object(LLMProviders, 'ask_openai')
-    @patch.object(LLMProviders, 'ask_cohere')
-    def test_summarize_article(self, mock_cohere, mock_openai):
+    @patch('summarizer.NewsAPI')
+    @patch('summarizer.LLMProviders')
+    def test_summarize_article(self, mock_providers, mock_news_api):
         """Test article summarization."""
+        mock_openai = mock_providers.return_value.ask_openai
+        mock_cohere = mock_providers.return_value.ask_cohere
         mock_openai.return_value = "Test summary"
         mock_cohere.return_value = "Positive sentiment"
 
