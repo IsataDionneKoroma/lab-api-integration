@@ -23,6 +23,12 @@ Command: `python main.py`
 - Primary provider: OpenAI
 - Secondary provider: Cohere
 
+### Sanity Check
+
+- Input payload: category=technology, articles=3
+- Execution trace: `python main.py`
+- Output record: 3 processed articles, cost summary generated
+
 ## 3. Execution Evidence
 
 - [Main application execution](evidence/main_app_execution.png)
